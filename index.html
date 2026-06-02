@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Cargas Eléctricas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div>
+      <h1>Simulador de Cargas Eléctricas Puntuales</h1>
+      <p>Ley de Coulomb · Fuerza eléctrica · Campo eléctrico · 1D y 2D</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card intro">
+      <h2>Configuración del sistema</h2>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="dimension">Dimensión del sistema</label>
+          <select id="dimension">
+            <option value="1D">1D — Eje x</option>
+            <option value="2D" selected>2D — Plano cartesiano</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="selectedCharge">Carga a analizar</label>
+          <select id="selectedCharge"></select>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="addChargeBtn">Agregar carga</button>
+        <button id="calculateBtn" class="primary">Calcular sistema</button>
+        <button id="clearBtn" class="danger">Limpiar todo</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cargas eléctricas</h2>
+      <p class="hint">
+        Ingresa la carga en microcoulombs, μC. El programa convertirá automáticamente a coulombs.
+      </p>
+
+      <div id="chargesContainer"></div>
+    </section>
+
+    <section class="card">
+      <h2>Puntos para calcular campo eléctrico</h2>
+      <p class="hint">
+        Agrega puntos donde deseas calcular el campo eléctrico total producido por las cargas.
+      </p>
+
+      <div class="buttons">
+        <button id="addPointBtn">Agregar punto</button>
+      </div>
+
+      <div id="pointsContainer"></div>
+    </section>
+
+    <section class="card">
+      <h2>Casos de prueba</h2>
+      <p class="hint">
+        Estos botones cargan automáticamente ejemplos para validar el comportamiento físico del simulador.
+      </p>
+
+      <div class="buttons test-buttons">
+        <button id="test1D">Caso 1D</button>
+        <button id="test2D">Caso 2D</button>
+        <button id="testField">Campo eléctrico</button>
+      </div>
+    </section>
+
+    <section class="card visualization-card">
+      <h2>Visualización del sistema</h2>
+      <canvas id="canvas" width="900" height="560"></canvas>
+
+      <div class="legend">
+        <span><strong class="positive">●</strong> Carga positiva</span>
+        <span><strong class="negative">●</strong> Carga negativa</span>
+        <span><strong class="force">→</strong> Fuerza sobre carga seleccionada</span>
+        <span><strong class="field">→</strong> Campo eléctrico</span>
+      </div>
+    </section>
+
+    <section class="card results-card">
+      <h2>Resultados numéricos</h2>
+      <div id="results"></div>
+    </section>
+
+    <section class="card">
+      <h2>Interpretación física automática</h2>
+      <div id="interpretation">
+        <p>Después de calcular el sistema, aquí aparecerá la interpretación física de los resultados.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>
+      Simulador académico de cargas puntuales — Mecánica y Electromagnetismo.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
